@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produt view</title>
+</head>
+<style>
+    #Cnt{
+        display:flex;
+        align-items:center;
+        flex-wrap: wrap;
+        
+    }
+    #card{
+        border:2px solid black;
+        height: 405px;
+        width:300px;
+        margin:20px;
+        padding:10px;
+        text-align:center;
+    }
+    #card img{
+        width:200px;
+        height:200px;
+    }
+    #card button{
+        padding:10px;
+        width: 150px;
+        background-color:rgb(14, 14, 39);
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+
+</style>
+<body>
+    
+<div id ="Cnt"></div>
+
+
+<script>
+
+       
+        let Cnt=document.getElementById("Cnt")
+        let productData = []
+       
+        let getData = async (url) => {
+        let data = await fetch(url);
+  
+        try {
+        if(data.status==200){
+          let jsonData = await data.json();
+                productData = jsonData
+            console.log(jsonData);
+
+  let input=""
+  jsonData.map((val)=>{
+    input=input+`
+    <div id=card>
+    <img src=${val.image} alt=>
+    <h2>Price: $${val.price}</h2>
+    <p>${val.title}</p>
+
+    <button onclick="storeInCart(${val.id})">Add to Cart</button>
+    </div>
+
+    `
+  })
+  Cnt.innerHTML=input
+
+    }
+}
+ catch (error) {
+    console.error(error);
+    
+}
+};
+
+
+function storeInCart(id){
+    console.log(id);
+
+let singleProductData=productData.find((val)=>{ return val.id == id
+})
+console.log(singleProductData)
+
+let cart =JSON.parse(localStorage.getItem("cart")) || []
+cart.push(singleProductData)
+
+alert("Product is added in to cart")
+localStorage.setItem("cart",JSON.stringify(cart))
+
+}
+
+
+
+
+
+
+getData("https://fakestoreapi.com/products");
+    </script>
+</body>
+</html>

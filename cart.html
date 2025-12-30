@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .MainCart{
+            width: 100%;
+            min-height: 100vh;
+            background-color: #f1f1f1;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #CarCnt{
+            width: 50%;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .CartData{
+            display: flex;
+            justify-content:flex-start;
+            gap: 50px;
+            align-items: center;
+            border-bottom: 2px solid #ddd;
+            padding: 10px 0;
+        }
+        .CartData p{
+          width: 200px;
+        }
+        #TotalAmt{
+            width: 30%;
+            height: 200px;
+            margin-left: 50px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            
+        }
+        #CheckoutBtn{
+            width: 100%;
+            padding: 10px;
+            background-color: #4b0739;
+            color: #fff;
+            border: none;
+            border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="MainCart">
+    <div id="CarCnt">
+
+    </div>
+
+    <div id="TotalAmt">
+        <h2>Total Amount:</h2>
+        <h3 id="Amount">0</h3>
+        <button id="CheckoutBtn">Checkout</button>
+    </div>
+
+    
+        <script src="/cart.js"></script>
+    </div>
+</body>
+</html>
